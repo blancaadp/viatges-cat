@@ -1,11 +1,11 @@
 # Fase 1 · Preparació de les dades
 
-_Instantània descarregada el 2026-11-16T14:18:37.633541+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
+_Instantània descarregada el 2026-11-23T16:51:48.698094+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
 
-- Viatges: **1552** · trams de destinació: **1782**
-- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,024,203 €
+- Viatges: **1566** · trams de destinació: **1798**
+- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,069,182 €
 - Registres amb anotacions manuals: 20
-- Ciutats diferents després de normalitzar: 335 (abans 415)
+- Ciutats diferents després de normalitzar: 338 (abans 418)
 - Països diferents: 83
 - Departaments sense àmbit assignat: 0
 
@@ -34,19 +34,19 @@ _Instantània descarregada el 2026-11-16T14:18:37.633541+00:00. Les dades s'anal
 | flag_redondeig             |           2 |
 | flag_import_inconsistent   |           0 |
 | flag_import_incomplet      |           3 |
-| flag_duplicat              |          16 |
-| flag_possible_desdoblament |           4 |
+| flag_duplicat              |          17 |
+| flag_possible_desdoblament |           8 |
 | flag_desti_sense_pais      |           1 |
 | flag_no_estranger          |           5 |
-| flag_tram_repetit          |           4 |
+| flag_tram_repetit          |           5 |
 
 ## Motiu dels imports a zero
 
 | motiu_import_zero   |   count |
 |:--------------------|--------:|
 | sense_despesa       |      57 |
+| pagat_per_tercers   |      23 |
 | imputat_a_altre     |      22 |
-| pagat_per_tercers   |      18 |
 | pendent             |      10 |
 
 ## Duplicats marcats
@@ -69,15 +69,20 @@ _Instantània descarregada el 2026-11-16T14:18:37.633541+00:00. Les dades s'anal
 | raccERGO-2095 | raccERGO-2128 | Alberto Lacasta Huelin    |     4379.48 |
 | raccERGO-2136 | raccERGO-2016 | Clelia Colombo Vilarrasa  |     5639.11 |
 | raccERGO-1824 | racc-1597     | Sònia Hernández Almodóvar |     3240    |
+| raccERGO-1835 | racc-1608     | Miquel Sàmper i Rodríguez |     3520.07 |
 
 ## Possibles desdoblaments (revisar)
 
-| grup_viatge   | id            | nom                     | data_inici_iso   |   total_eur |
-|:--------------|:--------------|:------------------------|:-----------------|------------:|
-| racc-2        | CMH018        | Jordi Foz Dalmau        | 2018-07-17       |     3636.25 |
-| racc-2        | racc-2        | Jordi Foz i Dalmau      | 2018-07-17       |     1167.97 |
-| raccERGO-2047 | raccERGO-2047 | Elisabet Cirici i Amell | 2026-05-19       |     1657.8  |
-| raccERGO-2047 | raccERGO-2068 | Elisabet Cirici i Amell | 2026-05-19       |     1371.03 |
+| grup_viatge   | id            | nom                       | data_inici_iso   |   total_eur |
+|:--------------|:--------------|:--------------------------|:-----------------|------------:|
+| racc-1617     | racc-1617     | Miquel Sàmper i Rodríguez | 2025-10-22       |     6939.42 |
+| racc-1617     | raccERGO-1842 | Miquel Sàmper i Rodríguez | 2025-10-22       |    11668.4  |
+| racc-1695     | racc-1695     | Miquel Sàmper i Rodríguez | 2025-11-26       |    15727.2  |
+| racc-1695     | raccERGO-1913 | Miquel Sàmper i Rodríguez | 2025-11-26       |    15802.7  |
+| racc-2        | CMH018        | Jordi Foz Dalmau          | 2018-07-17       |     3636.25 |
+| racc-2        | racc-2        | Jordi Foz i Dalmau        | 2018-07-17       |     1167.97 |
+| raccERGO-2047 | raccERGO-2047 | Elisabet Cirici i Amell   | 2026-05-19       |     1657.8  |
+| raccERGO-2047 | raccERGO-2068 | Elisabet Cirici i Amell   | 2026-05-19       |     1371.03 |
 
 ## Pendent de completar a `data/manual/`
 
