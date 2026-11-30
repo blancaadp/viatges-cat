@@ -1,9 +1,9 @@
 # Fase 1 · Preparació de les dades
 
-_Instantània descarregada el 2026-11-23T16:51:48.698094+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
+_Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
 
-- Viatges: **1566** · trams de destinació: **1798**
-- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,069,182 €
+- Viatges: **1567** · trams de destinació: **1799**
+- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,077,256 €
 - Registres amb anotacions manuals: 20
 - Ciutats diferents després de normalitzar: 338 (abans 418)
 - Països diferents: 83
@@ -38,7 +38,7 @@ _Instantània descarregada el 2026-11-23T16:51:48.698094+00:00. Les dades s'anal
 | flag_possible_desdoblament |           8 |
 | flag_desti_sense_pais      |           1 |
 | flag_no_estranger          |           5 |
-| flag_tram_repetit          |           5 |
+| flag_tram_repetit          |           6 |
 
 ## Motiu dels imports a zero
 
