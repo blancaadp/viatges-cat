@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import shutil
 from pathlib import Path
 
@@ -71,6 +72,11 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("pull", help="Recupera de Turso les instantànies que falten en local")
     web = sub.add_parser("web", help="Genera el web estàtic a site/ (Fase 4)")
     web.add_argument("--base", default="/", help="Camí base de l'URL (p. ex. /viatges-cat/)")
+    web.add_argument(
+        "--analytics-src",
+        default=os.getenv("VERCEL_ANALYTICS_SRC") or None,
+        help="Adreça de l'script de Vercel Web Analytics (per defecte, VERCEL_ANALYTICS_SRC)",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(
@@ -106,7 +112,9 @@ def main(argv: list[str] | None = None) -> None:
             new = pull(client, config.RAW_DIR)
         logging.info("Instantànies recuperades: %d", len(new))
     elif args.command == "web":
-        build_site(config.DB_PATH, config.MANUAL_DIR, config.SITE_DIR, args.base)
+        build_site(
+            config.DB_PATH, config.MANUAL_DIR, config.SITE_DIR, args.base, args.analytics_src
+        )
 
 
 if __name__ == "__main__":

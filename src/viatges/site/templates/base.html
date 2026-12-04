@@ -6,6 +6,11 @@
   <title>{% block title %}Viatges dels alts càrrecs{% endblock %}</title>
   <meta name="description" content="{% block description %}Anàlisi independent dels viatges a l'estranger dels alts càrrecs de la Generalitat de Catalunya, a partir de les dades obertes.{% endblock %}">
   <link rel="stylesheet" href="{{ base }}estil.css?v={{ versio }}">
+  {% if analytics_src %}
+  {# Vercel Web Analytics: compta les visites; les dades només es veuen al panell de Vercel #}
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="{{ analytics_src }}"></script>
+  {% endif %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%232a78d6'/></svg>">
 </head>
 <body data-base="{{ base }}">

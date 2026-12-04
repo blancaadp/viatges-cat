@@ -230,3 +230,14 @@ def test_capcalera_amb_inici_i_avis_de_projecte_no_vinculat(site):
         in home
     )
     assert "Projecte independent" not in home
+
+
+def test_analitica_nomes_si_es_dona_l_adreca(tmp_path, site):
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert "window.va" not in home  # per defecte (i en local), cap analítica
+    db = site.parent / "viatges.sqlite"
+    manual_dir = site.parent / "manual"
+    out = build_site(db, manual_dir, tmp_path / "amb", analytics_src="/abc123/script.js")
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert "window.va = window.va ||" in page
+    assert '<script defer src="/abc123/script.js"></script>' in page

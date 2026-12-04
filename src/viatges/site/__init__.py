@@ -1037,7 +1037,19 @@ def text_or_none(value) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-def build_site(db_path: Path, manual_dir: Path, out_dir: Path, base: str = "/") -> Path:
+def build_site(
+    db_path: Path,
+    manual_dir: Path,
+    out_dir: Path,
+    base: str = "/",
+    analytics_src: str | None = None,
+) -> Path:
+    """Genera la web a `out_dir`.
+
+    `analytics_src` és l'adreça de l'script de Vercel Web Analytics del projecte (la mostra
+    el panell de Vercel en activar-lo). Si no es dona, la web no inclou cap analítica: així
+    la previsualització local no fa peticions a una adreça que només existeix a Vercel.
+    """
     if not base.endswith("/"):
         base += "/"
     data = load(db_path, manual_dir)
@@ -1061,6 +1073,7 @@ def build_site(db_path: Path, manual_dir: Path, out_dir: Path, base: str = "/") 
         "base": base,
         "versio": digest.hexdigest()[:10],
         "seccions": SECCIONS,
+        "analytics_src": analytics_src or None,
         "dataset_url": DATASET_URL,
         "repo_url": REPO_URL,
         "updated": fmt_date(updated, long=True),

@@ -105,6 +105,18 @@ de Vercel (un sol cop):
 4. A GitHub, *Settings → Secrets and variables → Actions*: crea els secrets `VERCEL_TOKEN`,
    `VERCEL_ORG_ID` i `VERCEL_PROJECT_ID`, i la variable `PUBLICAR_WEB` = `true`.
 
+### Estadístiques de visites (Vercel Web Analytics)
+
+La web pot incloure Vercel Web Analytics, que no fa servir galetes. Per activar-ho:
+
+1. A Vercel: *projecte → Analytics → Enable*.
+2. Copiar l'adreça de l'script que indica Vercel (del tipus `/xxxxxxxx/script.js`).
+3. A GitHub: *Settings → Secrets and variables → Actions → Variables* → nova variable
+   `VERCEL_ANALYTICS_SRC` amb aquesta adreça.
+4. Executar el workflow **Web** perquè es publiqui.
+
+Si la variable és buida (o en local), la web es genera sense analítica.
+
 ## Font de les dades
 
 [Dades Obertes de Catalunya](https://analisi.transparenciacatalunya.cat/d/5kte-hque) · Generalitat de Catalunya.

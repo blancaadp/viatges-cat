@@ -45,6 +45,10 @@ jobs:
           uv run viatges build
 
       - name: Genera el web
+        # Adreça de l'script de Vercel Web Analytics (variable del repositori; si és buida, la
+        # web es genera sense analítica)
+        env:
+          VERCEL_ANALYTICS_SRC: ${{ vars.VERCEL_ANALYTICS_SRC }}
         run: uv run viatges web
 
       - uses: actions/upload-artifact@v4
