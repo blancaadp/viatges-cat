@@ -1,11 +1,11 @@
 # Fase 1 · Preparació de les dades
 
-_Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
+_Instantània descarregada el 2026-12-07T17:54:13.963443+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
 
-- Viatges: **1567** · trams de destinació: **1799**
-- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,077,256 €
+- Viatges: **1585** · trams de destinació: **1819**
+- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,287,135 €
 - Registres amb anotacions manuals: 20
-- Ciutats diferents després de normalitzar: 338 (abans 418)
+- Ciutats diferents després de normalitzar: 342 (abans 423)
 - Països diferents: 83
 - Departaments sense àmbit assignat: 0
 
@@ -36,7 +36,7 @@ _Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'anal
 | flag_import_incomplet      |           3 |
 | flag_duplicat              |          17 |
 | flag_possible_desdoblament |           8 |
-| flag_desti_sense_pais      |           1 |
+| flag_desti_sense_pais      |           2 |
 | flag_no_estranger          |           5 |
 | flag_tram_repetit          |           6 |
 
@@ -44,7 +44,7 @@ _Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'anal
 
 | motiu_import_zero   |   count |
 |:--------------------|--------:|
-| sense_despesa       |      57 |
+| sense_despesa       |      58 |
 | pagat_per_tercers   |      23 |
 | imputat_a_altre     |      22 |
 | pendent             |      10 |
@@ -91,6 +91,7 @@ _Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'anal
 | pais_raw   |   count |
 |:-----------|--------:|
 | Singapur   |       3 |
+| Ucraïna    |       1 |
 
 ### Trams sense país
 
@@ -99,6 +100,7 @@ _Instantània descarregada el 2026-11-30T17:47:56.949738+00:00. Les dades s'anal
 | Hanoi (Singapur)            |       1 |
 | Da Nang (Singapur)          |       1 |
 | Ho Chi Minh City (Singapur) |       1 |
+| Kíiv (Ucraïna)              |       1 |
 
 ### Ciutats que encara semblen variants (`ciutats.csv`, heurística)
 
