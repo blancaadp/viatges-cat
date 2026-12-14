@@ -1,9 +1,9 @@
 # Fase 1 · Preparació de les dades
 
-_Instantània descarregada el 2026-12-07T17:54:13.963443+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
+_Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
 
-- Viatges: **1585** · trams de destinació: **1819**
-- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,287,135 €
+- Viatges: **1587** · trams de destinació: **1821**
+- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,294,510 €
 - Registres amb anotacions manuals: 20
 - Ciutats diferents després de normalitzar: 342 (abans 423)
 - Països diferents: 83
