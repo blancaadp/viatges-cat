@@ -1,11 +1,11 @@
 # Fase 1 · Preparació de les dades
 
-_Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
+_Instantània descarregada el 2026-12-21T13:50:01.249633+00:00. Les dades s'analitzen tal com venen: vegeu l'[ADR 0004](../docs/decisions/0004-dades-tal-com-venen.md)._
 
-- Viatges: **1587** · trams de destinació: **1821**
-- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,294,510 €
+- Viatges: **1590** · trams de destinació: **1823**
+- Exclosos de l'anàlisi (durada > p99 = 11 dies): **13**, que sumen 46,582 € de 5,362,384 €
 - Registres amb anotacions manuals: 20
-- Ciutats diferents després de normalitzar: 342 (abans 423)
+- Ciutats diferents després de normalitzar: 345 (abans 426)
 - Països diferents: 83
 - Departaments sense àmbit assignat: 0
 
@@ -36,7 +36,7 @@ _Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'anal
 | flag_import_incomplet      |           3 |
 | flag_duplicat              |          17 |
 | flag_possible_desdoblament |           8 |
-| flag_desti_sense_pais      |           2 |
+| flag_desti_sense_pais      |           4 |
 | flag_no_estranger          |           5 |
 | flag_tram_repetit          |           6 |
 
@@ -46,8 +46,8 @@ _Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'anal
 |:--------------------|--------:|
 | sense_despesa       |      58 |
 | pagat_per_tercers   |      23 |
-| imputat_a_altre     |      22 |
-| pendent             |      10 |
+| imputat_a_altre     |      21 |
+| pendent             |       3 |
 
 ## Duplicats marcats
 
@@ -92,6 +92,8 @@ _Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'anal
 |:-----------|--------:|
 | Singapur   |       3 |
 | Ucraïna    |       1 |
+| Veneçuela  |       1 |
+| Albània    |       1 |
 
 ### Trams sense país
 
@@ -101,12 +103,14 @@ _Instantània descarregada el 2026-12-14T23:54:45.908854+00:00. Les dades s'anal
 | Da Nang (Singapur)          |       1 |
 | Ho Chi Minh City (Singapur) |       1 |
 | Kíiv (Ucraïna)              |       1 |
+| Caracas (Veneçuela)         |       1 |
+| Tirana (Albània)            |       1 |
 
 ### Ciutats que encara semblen variants (`ciutats.csv`, heurística)
 
 | clau   | variants                                        |   n_variants |   n_registres |
 |:-------|:------------------------------------------------|-------------:|--------------:|
-| saint  | Saint-Gaudens | Saint-Louis | Saint-Malo        |            3 |             5 |
+| saint  | Saint-Gaudens | Saint-Louis | Saint-Malo        |            3 |             4 |
 | canne  | Cannes | Cannes-Écluse                          |            2 |            10 |
 | monte  | Montecarlo | Montevideo                         |            2 |             8 |
 | santi  | Santiago | Santiago de Querétaro                |            2 |             4 |
